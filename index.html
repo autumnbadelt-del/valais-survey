@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valais Blacknose Grader Qualities Survey</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+</head>
+<body>
+    <div class="survey-container">
+        <header class="survey-header">
+            <h1>Valais Blacknose Grader Qualities Survey</h1>
+            <p class="intro">As we develop a pathway for grader certification, we want to understand what qualities matter most to the Valais Blacknose community. Your input will help shape the standards and training requirements for future graders. This survey takes approximately 3-5 minutes.</p>
+        </header>
+
+        <form id="survey-form">
+            <!-- Optional Name -->
+            <section class="question-section">
+                <label for="respondent-name" class="question-label">
+                    Name or Email <span class="optional">(optional)</span>
+                </label>
+                <input type="text" id="respondent-name" name="respondentName" placeholder="Your name or email (optional)">
+            </section>
+
+            <!-- Question 1: Ranking -->
+            <section class="question-section">
+                <h2 class="question-label">
+                    1. Below are qualities that people often value in a livestock grader. Please drag to rank your top 6 in order of importance, with 1 being most important.
+                </h2>
+                <p class="instruction">Drag items from the list below into the ranking area. You must select exactly 6 qualities.</p>
+
+                <div class="ranking-container">
+                    <div class="ranking-column">
+                        <h3>Your Top 6 Rankings</h3>
+                        <div id="ranked-items" class="ranking-list ranked">
+                            <!-- Ranked items will appear here -->
+                        </div>
+                        <p class="ranking-count"><span id="rank-count">0</span> of 6 selected</p>
+                    </div>
+
+                    <div class="ranking-column">
+                        <h3>Available Qualities</h3>
+                        <div id="available-items" class="ranking-list available">
+                            <div class="ranking-item" data-value="consistency">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Consistency</strong>
+                                    <span>Delivers reliable evaluations from event to event</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="breed-standard-expertise">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Breed standard expertise</strong>
+                                    <span>Deep understanding of the Swiss standard and its purpose</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="honest-communication">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Honest communication</strong>
+                                    <span>Delivers difficult feedback with professionalism and respect</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="hands-on-experience">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Hands-on experience</strong>
+                                    <span>Has personally raised and owned purebred Valais Blacknose sheep</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="integrity">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Integrity</strong>
+                                    <span>Does not adjust evaluations due to outside pressure or relationships</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="commitment-to-learning">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Commitment to learning</strong>
+                                    <span>Stays current with evolving standards and continues developing their skills</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="approachability">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Approachability</strong>
+                                    <span>Makes owners feel comfortable asking questions</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="mentorship-mindset">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Mentorship mindset</strong>
+                                    <span>Helps breeders understand how to improve, not just what's wrong</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="professional-presentation">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Professional presentation</strong>
+                                    <span>Represents the U.S. Valais Blacknose community well</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="availability">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Availability</strong>
+                                    <span>Able to grade at multiple events per year</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="previous-judging-experience">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Previous judging experience</strong>
+                                    <span>Has background in livestock or sheep judging</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item" data-value="grading-show-record">
+                                <span class="drag-handle">☰</span>
+                                <div class="item-content">
+                                    <strong>Grading/show record</strong>
+                                    <span>Has raised quality purebred sheep that have performed well at gradings</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p id="ranking-error" class="error-message" style="display: none;">Please select exactly 6 qualities for your ranking.</p>
+            </section>
+
+            <!-- Question 2: Open-ended -->
+            <section class="question-section">
+                <label for="q2-other-quality" class="question-label">
+                    2. Is there a quality you value in a grader that wasn't listed above?
+                </label>
+                <textarea id="q2-other-quality" name="otherQuality" rows="3" placeholder="Your answer..."></textarea>
+            </section>
+
+            <!-- Question 3: Multiple choice -->
+            <section class="question-section">
+                <h2 class="question-label">3. How long have you been involved with Valais Blacknose sheep?</h2>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="yearsInvolved" value="Less than 1 year" required>
+                        <span>Less than 1 year</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="yearsInvolved" value="1-3 years">
+                        <span>1-3 years</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="yearsInvolved" value="4-6 years">
+                        <span>4-6 years</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="yearsInvolved" value="7+ years">
+                        <span>7+ years</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Question 4: Multiple choice -->
+            <section class="question-section">
+                <h2 class="question-label">4. Have you ever had your sheep officially graded?</h2>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="sheepGraded" value="Yes" required>
+                        <span>Yes</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="sheepGraded" value="No">
+                        <span>No</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="sheepGraded" value="Not yet, but I plan to">
+                        <span>Not yet, but I plan to</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Question 5: Multiple choice -->
+            <section class="question-section">
+                <h2 class="question-label">5. Are you interested in becoming a grader yourself?</h2>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="interestedInGrading" value="Yes" required>
+                        <span>Yes</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="interestedInGrading" value="Maybe in the future">
+                        <span>Maybe in the future</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="interestedInGrading" value="No">
+                        <span>No</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Question 6: Open-ended (optional) -->
+            <section class="question-section">
+                <label for="q6-additional" class="question-label">
+                    6. Is there anything else you'd like to share about what makes a grader trustworthy or effective?
+                    <span class="optional">(optional)</span>
+                </label>
+                <textarea id="q6-additional" name="additionalComments" rows="4" placeholder="Your answer..."></textarea>
+            </section>
+
+            <div class="submit-section">
+                <button type="submit" id="submit-btn" class="submit-button">Submit Survey</button>
+                <p id="submit-error" class="error-message" style="display: none;"></p>
+            </div>
+        </form>
+
+        <!-- Thank you message (hidden by default) -->
+        <div id="thank-you" class="thank-you" style="display: none;">
+            <div class="thank-you-content">
+                <h2>Thank You!</h2>
+                <p>Thank you for your input. Your responses will directly inform the development of grader certification standards for our community.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
